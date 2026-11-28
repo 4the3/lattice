@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Temporary cybersecurity learning platform workspace",
+  "description": "Lattice cybersecurity learning platform",
   "workspaces": [
     "apps/*",
     "packages/content-schema",
