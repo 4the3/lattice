@@ -1,0 +1,9 @@
+{
+  "id": "workspace-sample",
+  "title": "Workspace sample",
+  "status": "draft",
+  "revision": 1,
+  "objectives": ["Verify the lesson manifest contract"],
+  "prerequisites": [],
+  "sources": []
+}

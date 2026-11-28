@@ -1,0 +1,8 @@
+node_modules
+.cache
+dist
+.angular
+package-lock.json
+apps/api/generated
+playwright-report
+test-results

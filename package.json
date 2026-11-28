@@ -1,0 +1,58 @@
+{
+  "name": "@lattice/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Temporary cybersecurity learning platform workspace",
+  "workspaces": [
+    "apps/*",
+    "packages/content-schema",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": "^24.15.0 || ^26.0.0",
+    "npm": ">=11 <13"
+  },
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev --workspace @lattice/web",
+    "dev:api": "npm run dev --workspace @lattice/api",
+    "build": "npm run content:check && npm run build --workspace @lattice/api && npm run build --workspace @lattice/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "content:check": "npm run check --workspace @lattice/content-schema",
+    "test": "npm run test --workspace @lattice/content-schema && npm run test --workspace @lattice/api",
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright test",
+    "check": "npm run typecheck && npm run test && npm run db:validate && npm run db:generate && npm run build && npm run format:check",
+    "db:validate": "npm run db:validate --workspace @lattice/api",
+    "db:generate": "npm run db:generate --workspace @lattice/api",
+    "db:up": "docker compose --env-file .env.local up -d postgres",
+    "db:down": "docker compose --env-file .env.local down",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "browser:install": "PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright install chromium",
+    "audit": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "concurrently": "10.0.7",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.5"
+    }
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true,
+    "fsevents@2.3.3": true
+  }
+}

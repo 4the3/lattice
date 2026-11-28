@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Initial persistence boundary only. No migrations or database writes yet.
+model ContentRelease {
+  id           String   @id @default(uuid())
+  manifestHash String   @unique
+  createdAt    DateTime @default(now())
+}
