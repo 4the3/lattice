@@ -1,6 +1,23 @@
 # Design and writing direction
 
-The user wants Lattice to feel deliberately designed and naturally written. This is a persistent requirement for the whole project. Visual direction is still being selected; no palette or typeface has been approved.
+The user wants Lattice to feel deliberately designed and naturally written. This is a persistent requirement for the whole project. The following visual direction is approved for the remainder of the project.
+
+## Approved visual direction
+
+Approved on 28 November 2026: a light-first, Nord-inspired interface with the organisation and alignment of a Swiss technical manual. Develop this direction as one coherent system. Light and dark modes share that identity.
+
+- Cool near-white reading surfaces, dark blue-grey text and restrained teal accents.
+- Deep slate playgrounds and code surfaces, with Nord-inspired syntax colours.
+- IBM Plex Sans for reading and controls; IBM Plex Mono for code and protocol data.
+- Quiet chapter navigation, clear lesson titles and small progress indicators.
+- Structured curriculum lists with descriptions and prerequisites.
+- Fine-line diagrams explaining actual requests, permissions, processes and networks.
+- Mostly flat surfaces, modest corner rounding and few shadows.
+- Motion that explains mechanisms or communicates state changes.
+- Contrast testing for text, controls, focus, code and feedback; darken pale accents where necessary. Exact tokens remain implementation choices within this approved direction.
+- Direct writing and specific actions: “Send request”, “Change user” and “Show explanation”.
+
+Primary reference: [Nord palette documentation](https://www.nordtheme.com/docs/colors-and-palettes/). Adapt it to Lattice’s learning experience, prioritising reading and experiments over surrounding navigation. Do not resume comparison of competing visual directions unless the user asks.
 
 ## Design principles
 

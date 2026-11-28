@@ -2,7 +2,7 @@
 
 Working plan · 28 November 2026
 
-The product name is Lattice. The local project lives in `~/programming/lattice`. Keep project files, prototypes, generated assets and development artefacts within this directory. The visual identity remains undecided. Shelfspace is a read-only reference and must not be changed.
+The product name is Lattice. The local project lives in `~/programming/lattice`. Keep project files, prototypes, generated assets and development artefacts within this directory. The approved visual direction is light-first and Nord-inspired with Swiss-manual structure; see `design-guidelines.md`. Shelfspace is a read-only reference and must not be changed.
 
 ## Immediate priority
 
@@ -52,9 +52,9 @@ These are recommendations. Check supported software versions and runtime require
 
 ## Decisions to resolve through the prototype
 
-Compare a quiet textbook layout with a persistent split workspace using the same lesson. Determine which information should remain visible while experimenting, how mobile switching preserves context, how much terminology needs inline explanation and how to reveal hints without overwhelming the learner.
+Explore reading and split-workspace layouts within the approved visual system. Determine which information should remain visible while experimenting, how mobile switching preserves context, how much terminology needs inline explanation and how to reveal hints without overwhelming the learner.
 
-Use the Lattice name. Select the visual direction before developing the frontend prototype. Define a hosting budget before committing to free hosted-lab capacity. Identify qualified chapter review support before setting a public teaching launch date; do not assume a reviewer is available.
+Use the Lattice name. Use the approved Nord-inspired direction for the frontend prototype. Define a hosting budget before committing to free hosted-lab capacity. Identify qualified chapter review support before setting a public teaching launch date; do not assume a reviewer is available.
 
 ## Work to defer
 
