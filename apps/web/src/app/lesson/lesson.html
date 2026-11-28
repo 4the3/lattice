@@ -1,0 +1,219 @@
+<section class="page lesson-page">
+  <div class="breadcrumbs">
+    <a routerLink="/curriculum">Curriculum</a><span>/</span><span>07 · Identity &amp; access</span>
+  </div>
+  <div class="lesson-heading">
+    <div class="lesson-meta">
+      <span class="eyebrow">OBJECT-LEVEL PERMISSIONS</span
+      ><span class="draft-tag">Draft lesson</span>
+    </div>
+    <h1>Checking access<br />to a document.</h1>
+    <p class="lead">
+      A user is signed in. They ask for a document.<br />There is still one question the application
+      needs to answer.
+    </p>
+  </div>
+  <div class="lesson-layout">
+    <article class="lesson-body">
+      <div class="draft-note">
+        <span class="footnote-symbol">i</span>
+        <p>
+          Prototype content · not independently reviewed. The example is a simplified, fictional
+          document service.
+        </p>
+      </div>
+      <section id="model">
+        <h2><span class="section-number">01</span>A small permission model</h2>
+        <p>
+          Mira and Jonas both use the same document service. Each document belongs to one person. In
+          this example, a signed-in user may read their own documents. There are no shared documents
+          or administrator roles.
+        </p>
+        <div class="document-pair">
+          <div>
+            <span class="document-icon" aria-hidden="true">▤</span
+            ><span class="mono doc-id">DOCUMENT 101</span>
+            <h3>Launch notes</h3>
+            <p>Owner <strong>Mira</strong></p>
+          </div>
+          <div>
+            <span class="document-icon" aria-hidden="true">▤</span
+            ><span class="mono doc-id">DOCUMENT 102</span>
+            <h3>Incident checklist</h3>
+            <p>Owner <strong>Jonas</strong></p>
+          </div>
+        </div>
+        <p>
+          Mira requests document <code>102</code>. Her session identifies her as Mira. It does not
+          give her permission to read Jonas’s document.
+        </p>
+        <div class="definition">
+          <span>Authentication</span>
+          <p>Establishes the identity associated with the request.</p>
+          <span>Authorisation</span>
+          <p>Decides whether that identity may perform an action on a resource.</p>
+        </div>
+      </section>
+      <section id="boundary">
+        <h2><span class="section-number">02</span>The decision belongs on the server</h2>
+        <p>
+          Hiding a document in the interface can help users find the right content. The server still
+          needs to enforce access when a request reaches it. A request can be made without using the
+          page’s controls.
+        </p>
+        <figure class="request-figure">
+          <ol class="mobile-request-flow">
+            <li><span>Mira’s browser</span><small>Requests document 102</small></li>
+            <li><span>Server permission check</span><small>The owner is Jonas, not Mira</small></li>
+            <li><span>Access denied</span><small>No document is returned</small></li>
+          </ol>
+          <svg viewBox="0 0 580 150" fill="none" role="img" aria-labelledby="request-title">
+            <title id="request-title">
+              Mira's browser sends a request for Jonas's document; the server checks ownership
+              before returning data.
+            </title>
+            <g stroke="currentColor" stroke-width="1.3">
+              <rect x="15" y="35" width="125" height="70" rx="3" />
+              <path d="M15 52h125M25 44h4m5 0h4" />
+              <path d="M140 69h69m-7-5 7 5-7 5" />
+              <rect x="209" y="35" width="160" height="70" rx="3" />
+              <path d="M369 69h68m-7-5 7 5-7 5" />
+              <rect x="437" y="35" width="125" height="70" rx="3" />
+              <path d="M180 12v113" stroke-dasharray="3 5" />
+            </g>
+            <g
+              fill="currentColor"
+              font-family="IBM Plex Sans,sans-serif"
+              font-size="13"
+              text-anchor="middle"
+            >
+              <text x="77" y="79">Mira’s browser</text>
+              <text x="289" y="66">Permission check</text>
+              <text x="289" y="85" font-size="11">Does this document belong to Mira?</text>
+              <text x="500" y="76">Document 102</text>
+              <text x="289" y="137" font-size="11">
+                The resource owner is Jonas. Access should be denied.
+              </text>
+            </g>
+          </svg>
+          <figcaption>
+            Fig. 01 — The request crosses a trust boundary before it reaches the document.
+          </figcaption>
+        </figure>
+        <p>
+          The service should obtain the user’s identity from a verified session and check the
+          document’s owner. An identifier in a URL locates a resource; knowing that identifier does
+          not establish permission.
+        </p>
+      </section>
+      <section id="repair">
+        <h2><span class="section-number">03</span>Add the missing check</h2>
+        <p>
+          Below is pseudocode for this example’s owner-only policy. The session check and the
+          ownership check answer different questions.
+        </p>
+        <div class="code-block">
+          <div class="code-caption"><span>document-handler</span><span>PSEUDOCODE</span></div>
+          <pre><code><span class="code-dim">01</span>  <span class="code-purple">if</span> (!session) return <span class="code-yellow">401</span>;
+<span class="code-dim">02</span>  const document = findDocument(id);
+<span class="code-dim">03</span>  <span class="code-purple">if</span> (!document) return <span class="code-yellow">404</span>;
+<span class="code-dim">04</span>
+<span class="code-dim">05</span>  <span class="code-purple">if</span> (document.ownerId !== session.userId) {{ '{' }}
+<span class="code-dim">06</span>    return <span class="code-yellow">403</span>;
+<span class="code-dim">07</span>  {{ '}' }}
+<span class="code-dim">08</span>  return document;</code></pre>
+        </div>
+        <p>
+          In a real application, the policy may also involve organisation membership, sharing or
+          other attributes. Some services deliberately return <code>404</code> to conceal the
+          existence of a resource. Our model uses <code>403</code> for a signed-in user who lacks
+          access.
+        </p>
+      </section>
+      <section id="check">
+        <h2><span class="section-number">04</span>Check your reasoning</h2>
+        <p>
+          Mira changes the document ID in her request from 101 to 102. What should determine whether
+          she can read it?
+        </p>
+        <fieldset class="knowledge-check">
+          <legend class="sr-only">Choose the permission check</legend>
+          @for (option of answers; track option.id; let index = $index) {<label
+            [class.chosen]="answer() === option.id"
+            ><input
+              type="radio"
+              name="permission-check"
+              [checked]="answer() === option.id"
+              (change)="answer.set(option.id); explanation.set(false)"
+            /><span class="answer-letter">{{ ['A', 'B', 'C'][index] }}</span
+            ><span>{{ option.label }}</span></label
+          >}
+        </fieldset>
+        <button class="button secondary" [disabled]="!answer()" (click)="explanation.set(true)">
+          Check reasoning
+        </button>
+        @if (explanation()) {
+        <div class="answer-feedback" role="status">
+          <strong
+            >{{ answer() === 'policy' ? 'That is the relevant check.' : 'Look at the server’s
+            permission decision.' }}</strong
+          >
+          <p>
+            For this model, the server compares the resource owner with the user from the verified
+            session. Interface visibility and an unpredictable ID do not replace that check.
+          </p>
+        </div>
+        }
+      </section>
+      <div class="lesson-next">
+        <div>
+          <span class="eyebrow">PUT IT INTO PRACTICE</span>
+          <h2>Make the same request as someone else.</h2>
+          <p>Observe the missing check, enforce ownership, then test both users.</p>
+        </div>
+        <a class="button primary" routerLink="/playground/access-control"
+          >Open playground <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <div class="lesson-completion">
+        <button
+          class="button secondary"
+          (click)="preview.markRead()"
+          [disabled]="preview.lessonRead()"
+        >
+          {{ preview.lessonRead() ? '✓ Marked as read' : 'Mark lesson as read' }}</button
+        ><span>Reading and practical activity are recorded separately.</span>
+      </div>
+      <section id="sources" class="source-section">
+        <h2>Sources &amp; scope</h2>
+        <p>
+          The definitions and enforcement principles are based on
+          <a
+            href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OWASP’s Authorization Cheat Sheet ↗</a
+          >, particularly “Validate the permissions on every request” and “Verify that authorization
+          checks are performed in the right location”. Checked 28 November 2026.
+        </p>
+        <p>
+          The document service, users and responses are invented for this prototype. This lesson is
+          a draft; no independent review or assessment certification is claimed.
+        </p>
+      </section>
+    </article>
+    <aside class="lesson-toc">
+      <p class="nav-label">ON THIS PAGE</p>
+      <a routerLink="/learn/access-control" fragment="model">The permission model</a
+      ><a routerLink="/learn/access-control" fragment="boundary">The server boundary</a
+      ><a routerLink="/learn/access-control" fragment="repair">Making the repair</a
+      ><a routerLink="/learn/access-control" fragment="check">Check your reasoning</a
+      ><a routerLink="/learn/access-control" fragment="sources">Sources &amp; scope</a>
+      <div class="toc-prerequisite">
+        <span class="nav-label">ASSUMED KNOWLEDGE</span>
+        <p>HTTP requests<br />Sessions and user identity</p>
+        <span class="small-muted">Foundation lessons are planned.</span>
+      </div>
+    </aside>
+  </div>
+</section>

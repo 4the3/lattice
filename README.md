@@ -2,11 +2,11 @@
 
 Planning baseline · 28 November 2026
 
-Lattice is a free cybersecurity learning platform in early development. This repository contains the initial skeleton and curriculum/product plans.
+Lattice is a free cybersecurity learning platform in early development. This repository contains the frontend prototype, application skeleton and curriculum/product plans.
 
 Build a free, coherent place to learn cybersecurity: explanations, experiments, realistic practice, challenges and evidence of progress in one connected curriculum. Start with no assumed cybersecurity knowledge and provide routes into advanced specialisms. The product should have the depth of a learning destination, with the clarity and interaction of Test My Math.
 
-This workspace contains the planning documents and an initial development skeleton. All curriculum entries below are proposed scope, not published or expert-reviewed teaching material. The frontend is a neutral placeholder; the prototype is the next stage.
+This workspace contains the planning documents and an initial development skeleton. All curriculum entries below are proposed scope, not published or expert-reviewed teaching material. The frontend includes connected curriculum, draft lesson and simulated playground views. See [the prototype notes](docs/frontend-prototype.md) for scope and limitations.
 
 ## Development
 

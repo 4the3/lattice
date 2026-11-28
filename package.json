@@ -21,7 +21,7 @@
     "build": "npm run content:check && npm run build --workspace @lattice/api && npm run build --workspace @lattice/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "content:check": "npm run check --workspace @lattice/content-schema",
-    "test": "npm run test --workspace @lattice/content-schema && npm run test --workspace @lattice/api",
+    "test": "npm run test --workspace @lattice/content-schema && npm run test --workspace @lattice/api && npm run test:prototype",
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright test",
     "check": "npm run typecheck && npm run test && npm run db:validate && npm run db:generate && npm run build && npm run format:check",
     "db:validate": "npm run db:validate --workspace @lattice/api",
@@ -31,7 +31,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "browser:install": "PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright playwright install chromium",
-    "audit": "npm audit --audit-level=high"
+    "audit": "npm audit --audit-level=high",
+    "test:prototype": "tsx --test apps/web/src/app/playground/model.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

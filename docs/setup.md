@@ -6,7 +6,7 @@ An npm workspace with Angular 22.3, Angular CDK, SCSS and strict templates; a Ne
 
 The API has a single process-health endpoint and no database connection, accounts, sessions or authentication. Prisma's initial ContentRelease record only reserves the persistence boundary; no migrations have been created or applied. Docker configuration is provided for optional development, not a running production environment.
 
-The Angular application prerenders its placeholder into static output. Angular's generated rendering entry points are retained for future route-level decisions. There is no designed homepage, catalogue, lesson reader or teaching content yet. The next prototype can run entirely without the API and database.
+The Angular application prerenders the curriculum, lesson and playground into static output. Angular's generated rendering entry points are retained for future route-level decisions. The frontend-only design prototype is implemented; see `frontend-prototype.md`. It runs entirely without the API and database.
 
 ## Content and publication
 
@@ -16,7 +16,7 @@ The Angular application prerenders its placeholder into static output. Angular's
 
 Use Markdown and semantic web components for browser lessons. Typst is a promising future tool for printable notes, worksheets and handbooks; reserve `exports/typst` without introducing a compiler dependency yet. Typst's [HTML export documentation](https://typst.app/docs/reference/html/) currently describes the feature as experimental and unsuitable for production use cases. Its [accessibility guidance](https://typst.app/docs/guides/accessibility/) also distinguishes accessible document formats from image exports. We should not make the web lesson system depend on experimental export or duplicate the curriculum in two authoring formats.
 
-KaTeX and CodeMirror will be added when the prototype actually uses mathematical notation or editing. A code editor does not execute code or provide isolation. Browser simulations and remote execution each need explicit implementations and limits.
+KaTeX and CodeMirror remain deferred until the prototype needs mathematical notation or editing. A code editor does not execute code or provide isolation. Browser simulations and remote execution each need explicit implementations and limits.
 
 ## Reserved boundaries
 

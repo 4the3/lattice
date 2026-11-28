@@ -1,0 +1,143 @@
+<section class="page curriculum-page">
+  <div class="page-topline">
+    <span class="eyebrow">THE CURRICULUM</span
+    ><span class="small-muted">Foundations → specialist practice</span>
+  </div>
+  <div class="curriculum-intro">
+    <div>
+      <h1>Security starts with<br />understanding the system.</h1>
+      <p class="lead">
+        From the first request to the wider network. Learn the concepts, examine the boundaries, and
+        put your understanding to work.
+      </p>
+      <div class="intro-facts">
+        <span>17 planned domains</span><span>One connected curriculum</span>
+      </div>
+    </div>
+    <svg
+      class="network-drawing"
+      viewBox="0 0 290 200"
+      fill="none"
+      role="img"
+      aria-labelledby="network-title"
+    >
+      <title id="network-title">
+        A browser, a server and a data store connected across a trust boundary
+      </title>
+      <g stroke="currentColor" stroke-width="1.3">
+        <path
+          d="M20 73h70v52H20zM20 86h70M28 80h3m4 0h3m4 0h3M39 133h31m-16-8v8M139 59h54v82h-54zM139 79h54m-54 20h54m-54 20h54M148 69h3m-3 20h3m-3 20h3m-3 20h3"
+        />
+        <path d="M90 99h49m-7-4 7 4-7 4M193 99h45m-7-4 7 4-7 4" />
+        <ellipse cx="257" cy="81" rx="19" ry="8" />
+        <path d="M238 81v36c0 11 38 11 38 0V81m-38 18c0 11 38 11 38 0" />
+        <path d="M115 36v128" stroke-dasharray="3 5" />
+      </g>
+      <g fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9">
+        <text x="25" y="157">BROWSER</text>
+        <text x="146" y="157">SERVER</text>
+        <text x="241" y="151">DATA</text>
+        <text x="88" y="23">TRUST BOUNDARY</text>
+      </g>
+      <circle cx="115" cy="99" r="4" fill="var(--page)" stroke="var(--accent)" stroke-width="2" />
+    </svg>
+  </div>
+  <div class="continue-strip">
+    <div class="continue-number">07<span>/ 17</span></div>
+    <div class="continue-copy">
+      <span class="eyebrow">EXPLORE THE PROTOTYPE</span>
+      <h2>Identity &amp; access</h2>
+      <p>A draft lesson and a working simulation of document permissions.</p>
+    </div>
+    <a class="button primary" routerLink="/learn/access-control"
+      >{{ preview.lessonRead() ? 'Return to lesson' : 'Open lesson' }}<span aria-hidden="true"
+        >→</span
+      ></a
+    >
+  </div>
+  <div class="catalogue-heading">
+    <div>
+      <h2>A map of the subject</h2>
+      <p>Expand a chapter to see its outline. Chapter 07 contains the interactive preview.</p>
+    </div>
+    <span class="mono small-muted">{{ filtered().length }} / 17</span>
+  </div>
+  <div class="catalogue-controls">
+    <div class="filter-tabs" role="group" aria-label="Filter curriculum">
+      @for (item of groups; track item) {<button
+        [class.active]="group() === item"
+        [attr.aria-pressed]="group() === item"
+        (click)="group.set(item)"
+      >
+        {{ item }}</button
+      >}
+    </div>
+    <label class="search-field"
+      ><svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" />
+        <path d="m13 13 4 4" /></svg
+      ><input
+        type="search"
+        aria-label="Search chapters"
+        placeholder="Find a topic…"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+    /></label>
+  </div>
+  <div class="chapter-list">
+    @for (chapter of filtered(); track chapter.id) {
+    <article
+      class="chapter-row"
+      [class.preview-chapter]="chapter.id === '07'"
+      [class.expanded]="expanded() === chapter.id"
+    >
+      <button
+        class="chapter-row-button"
+        (click)="toggle(chapter.id)"
+        [attr.aria-expanded]="expanded() === chapter.id"
+        [attr.aria-controls]="'chapter-' + chapter.id"
+      >
+        <span class="chapter-index">{{ chapter.id }}</span
+        ><span class="chapter-row-copy"
+          ><span class="chapter-row-title">{{ chapter.title }}</span
+          ><span class="chapter-description">{{ chapter.description }}</span></span
+        ><span class="chapter-availability"
+          >{{ chapter.id === '07' ? 'Preview available' : 'Outline' }}</span
+        ><span class="row-chevron" aria-hidden="true"
+          >{{ expanded() === chapter.id ? '−' : '+' }}</span
+        >
+      </button>
+      @if (expanded() === chapter.id) {
+      <div class="chapter-details" [id]="'chapter-' + chapter.id">
+        <p class="nav-label">PLANNED CHAPTER TOPICS</p>
+        <ul>
+          @for (topic of chapter.topics; track topic) {
+          <li>{{ topic }}</li>
+          }
+        </ul>
+        @if (chapter.id === '07') {<a class="inline-link" routerLink="/learn/access-control"
+          >Read the draft lesson <span aria-hidden="true">→</span></a
+        >} @else {
+        <p class="small-muted">
+          This chapter is an outline. Its lessons are not available in this prototype.
+        </p>
+        }
+      </div>
+      }
+    </article>
+    } @empty {
+    <div class="empty-state">
+      <h3>No chapters match that search.</h3>
+      <p>Try a subject such as networking, identity or privacy.</p>
+      <button class="button secondary" (click)="clear()">Clear filters</button>
+    </div>
+    }
+  </div>
+  <div class="curriculum-footnote">
+    <span class="footnote-symbol">i</span>
+    <p>
+      This is the planned scope, not a published course catalogue. Draft lessons require independent
+      technical review before publication.
+    </p>
+  </div>
+</section>

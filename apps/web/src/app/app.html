@@ -1,6 +1,127 @@
-<main>
-  <p>Lattice development</p>
-  <h1>Lattice skeleton ready</h1>
-  <p>The learning interface will be developed in the frontend prototype.</p>
-</main>
-<router-outlet />
+<a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
+<header class="site-header">
+  <a routerLink="/curriculum" class="wordmark" aria-label="Lattice home">
+    <svg width="31" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path
+        d="M5 5H26V26H5V5ZM5 15.5H26M15.5 5V26M5 26L26 5"
+        stroke="currentColor"
+        stroke-width="1.6"
+      />
+      <circle
+        cx="15.5"
+        cy="15.5"
+        r="3"
+        fill="var(--page)"
+        stroke="currentColor"
+        stroke-width="1.6"
+      />
+    </svg>
+    <span>lattice</span>
+  </a>
+  <span class="header-divider"></span><span class="header-description">A study of security.</span>
+  <nav class="header-nav" aria-label="Main navigation">
+    <a routerLink="/curriculum" routerLinkActive="active">Curriculum</a>
+    <a routerLink="/learn/access-control" routerLinkActive="active">Lesson</a>
+    <a routerLink="/playground/access-control" routerLinkActive="active">Playground</a>
+  </nav>
+  <div class="header-tools">
+    <span class="preview-label"><span></span>Frontend preview</span>
+    <button
+      class="theme-button"
+      (click)="preview.toggleTheme()"
+      [attr.aria-label]="preview.dark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      @if (preview.dark()) {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </svg>
+      } @else {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+      </svg>
+      }
+    </button>
+    <button
+      class="menu-button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="sidebar"
+    >
+      Menu
+    </button>
+  </div>
+</header>
+<div class="app-layout">
+  <aside id="sidebar" class="sidebar" [class.mobile-open]="menuOpen()">
+    <div class="sidebar-top">
+      <p class="nav-label">YOUR WORKSPACE</p>
+      <nav class="workspace-nav" aria-label="Workspace">
+        <a routerLink="/curriculum" routerLinkActive="selected"
+          ><svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z" /></svg
+          >Curriculum<span class="nav-count">17</span></a
+        >
+        <a routerLink="/learn/access-control" routerLinkActive="selected"
+          ><svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 3h6l1 2 1-2h6v14h-6l-1-2-1 2H3V3Zm7 2v10" /></svg
+          >Current lesson</a
+        >
+        <a routerLink="/playground/access-control" routerLinkActive="selected"
+          ><svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7 5-5 5 5 5m6-10 5 5-5 5M11 3l-2 14" /></svg
+          >Playground</a
+        >
+      </nav>
+      <div class="sidebar-chapter">
+        <p class="nav-label">IN THIS PREVIEW</p>
+        <p class="chapter-name"><span>07</span>Identity &amp; access</p>
+        <nav aria-label="Chapter preview" class="chapter-nav">
+          <a routerLink="/learn/access-control" fragment="model"
+            ><span class="lesson-dot"></span>The permission model</a
+          >
+          <a routerLink="/learn/access-control" fragment="boundary"
+            ><span class="lesson-dot"></span>Where the check belongs</a
+          >
+          <a routerLink="/learn/access-control" fragment="repair"
+            ><span class="lesson-dot"></span>Making the repair</a
+          >
+          <a routerLink="/playground/access-control"
+            ><span class="lesson-dot practice-dot"></span>Try it in the playground<svg
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" /></svg
+          ></a>
+        </nav>
+      </div>
+      <div class="sidebar-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19V5h14v14H5Zm0-9h14M10 5v14" />
+        </svg>
+        <p>Learn how a system works.<br />Then look at its boundaries.</p>
+      </div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="progress-label">
+        <span>Preview activity</span
+        ><span>{{ +preview.lessonRead() + +preview.practiceComplete() }} / 2</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <span [style.width.%]="(+preview.lessonRead() + +preview.practiceComplete()) * 50"></span>
+      </div>
+      <p>
+        @if (preview.storageAvailable()) { Saved in this browser. No account. } @else { Storage
+        unavailable. Progress is temporary. }
+      </p>
+      <button class="text-button" (click)="preview.resetProgress()">Reset preview progress</button>
+    </div>
+  </aside>
+  <div class="main-area">
+    <main id="main" tabindex="-1"><router-outlet /></main>
+    <footer class="site-footer">
+      <span>Lattice <span class="footer-cross">/</span> Learn by understanding.</span
+      ><span>Design prototype · draft content · local simulation</span>
+    </footer>
+  </div>
+</div>

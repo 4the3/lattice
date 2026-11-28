@@ -1,0 +1,232 @@
+<section class="page playground-page">
+  <div class="breadcrumbs">
+    <a routerLink="/learn/access-control">Identity &amp; access</a><span>/</span
+    ><span>Playground</span>
+  </div>
+  <div class="playground-heading">
+    <div>
+      <div class="lesson-meta">
+        <span class="eyebrow">GUIDED PRACTICE · 07</span
+        ><span class="draft-tag">Local simulation</span>
+      </div>
+      <h1>Who gets the document?</h1>
+      <p class="lead">Change the user. Send a request. See which checks the service makes.</p>
+    </div>
+    <button class="text-button reset-button" (click)="reset()">
+      <span aria-hidden="true">↺</span> Reset simulation
+    </button>
+  </div>
+  <div class="simulation-note">
+    <span class="status-dot"></span>Runs entirely in your browser. No real requests, accounts or
+    target systems.
+  </div>
+  <div class="lab-layout">
+    <div class="lab-controls">
+      <div class="control-section">
+        <span class="step-label">01 <span>CHOOSE A SESSION</span></span
+        ><label for="identity">Acting as</label
+        ><select id="identity" [ngModel]="identity()" (ngModelChange)="identity.set($event)">
+          <option value="mira">Mira · signed in</option>
+          <option value="jonas">Jonas · signed in</option>
+          <option value="guest">Guest · no session</option>
+        </select>
+        <p class="control-help">
+          This model assumes the server has already verified the selected session.
+        </p>
+      </div>
+      <div class="control-section">
+        <span class="step-label">02 <span>CHOOSE A RESOURCE</span></span
+        ><label for="document">Document</label
+        ><select id="document" [ngModel]="documentId()" (ngModelChange)="documentId.set($event)">
+          <option value="101">101 · Launch notes</option>
+          <option value="102">102 · Incident checklist</option>
+        </select>
+        <div class="owner-line">
+          <span class="avatar">{{ selectedDoc().owner === 'mira' ? 'M' : 'J' }}</span
+          ><span
+            >Owned by <strong>{{ selectedDoc().owner === 'mira' ? 'Mira' : 'Jonas' }}</strong></span
+          >
+        </div>
+      </div>
+      <div class="control-section policy-section">
+        <span class="step-label">03 <span>SET THE POLICY</span></span
+        ><label class="switch-label"
+          ><span>Enforce ownership</span
+          ><input
+            type="checkbox"
+            role="switch"
+            [ngModel]="enforce()"
+            (ngModelChange)="enforce.set($event)" /><span
+            class="switch-track"
+            aria-hidden="true"
+          ></span
+        ></label>
+        <p class="control-help">
+          {{ enforce() ? 'The service checks that the session user owns the requested document.' :
+          'The service checks the session, but skips the document ownership check.' }}
+        </p>
+        <span class="policy-state" [class.secure]="enforce()"
+          >{{ enforce() ? 'Ownership check enabled' : 'Ownership check missing' }}</span
+        >
+      </div>
+      <button class="button primary send-button" (click)="send()">
+        Send request <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="inspector">
+      <div class="inspector-header">
+        <div class="inspector-tabs" role="group" aria-label="Inspector view">
+          @for (tab of ['Request', 'Policy']; track tab) {<button
+            [class.active]="inspector() === tab"
+            [attr.aria-pressed]="inspector() === tab"
+            (click)="inspector.set(tab)"
+          >
+            {{ tab }}</button
+          >}
+        </div>
+        <span class="inspector-label"><span></span>DOCUMENT SERVICE</span>
+      </div>
+      <div class="request-display">
+        @if (inspector() === 'Request') {
+        <div class="request-url">
+          <span class="method">GET</span><span>/documents/{{ documentId() }}</span
+          ><span class="http-version">HTTP/1.1</span>
+        </div>
+        <pre><code><span class="code-blue">Host:</span> documents.example.invalid
+<span class="code-blue">Accept:</span> application/json
+@if (identity() !== 'guest') {<span class="code-blue">Cookie:</span> session=demo-{{ identity() }}} @else {<span class="code-dim">No session cookie</span>}</code></pre>
+        <p class="code-note">Illustrative request. No network traffic is generated.</p>
+        } @else {
+        <pre
+          class="policy-code"
+        ><code><span class="code-purple">if</span> (!session) return <span class="code-yellow">401</span>;
+const document = findDocument(id);
+<span class="code-purple">if</span> (!document) return <span class="code-yellow">404</span>;
+
+@if (enforce()) {<span class="code-green">if (document.ownerId !== session.userId) {{ '{' }}
+  return 403;
+{{ '}' }}</span>} @else {<span class="code-dim">// Ownership is not checked.</span>}
+
+return document;</code></pre>
+        <p class="code-note">Pseudocode · the model’s current policy</p>
+        }
+      </div>
+      <div class="request-path" aria-label="Model decision path">
+        <span><i class="path-node"></i>Session</span><span class="path-line"></span
+        ><span [class.bypassed]="!enforce()"
+          ><i class="path-node" [class.hollow]="!enforce()"></i>Ownership {{ enforce() ? '' :
+          '(skipped)' }}</span
+        ><span class="path-line"></span><span><i class="path-node"></i>Document</span>
+      </div>
+      <div class="response-heading">
+        <span>RESPONSE</span>@if (last(); as result) {<span
+          class="response-status"
+          [class.denied]="result.response.status !== 200"
+          >{{ result.response.status }} {{ result.response.label }}</span
+        >} @else {<span class="code-dim">Awaiting request</span>}
+      </div>
+      <div class="response-body" aria-live="polite" aria-atomic="true">
+        @if (last(); as result) { @if (stale()) {
+        <p class="stale-message">Inputs changed. Send the request again to update this response.</p>
+        }
+        <pre><code>{{ result.response.body }}</code></pre>
+        <p class="response-explanation">
+          @if (result.response.status === 401) {There is no verified session in this model. The
+          service requires sign-in.} @else if (result.response.status === 403) {The session is
+          valid, but the document belongs to someone else. The owner-only policy denies access.}
+          @else if (result.input.identity !== documents[+(result.input.documentId) - 101]?.owner)
+          {The model returned someone else’s document. The ownership check was missing.} @else {The
+          selected user owns the document. This request is allowed by the owner-only policy.}
+        </p>
+        } @else {
+        <div class="response-empty">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M12 14h24v22H12zM18 8h12v6M18 22h12m-12 6h8" />
+          </svg>
+          <p>Send a request to inspect the result.</p>
+          <span>Start as Mira, asking for Jonas’s document.</span>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="below-lab">
+    <div class="exercise-brief">
+      <span class="eyebrow">YOUR TASK</span>
+      <h2>Keep the right door open.</h2>
+      <p>
+        Enable the ownership check. Confirm that Mira can read her document, Jonas can read his, and
+        neither can read the other person’s. A guest should receive no document.
+      </p>
+      <button class="text-button" (click)="hint.set(!hint())" [attr.aria-expanded]="hint()">
+        {{ hint() ? 'Hide hint' : 'Show a hint' }}
+        <span aria-hidden="true">{{ hint() ? '−' : '+' }}</span></button
+      >@if (hint()) {
+      <p class="hint">
+        Use “Enforce ownership”, then run the policy checks. A policy that rejects every request
+        would fail the owner-access cases.
+      </p>
+      }
+    </div>
+    <div class="check-brief">
+      <span class="eyebrow">POLICY CHECKS</span>
+      <h3>Test the whole permission model.</h3>
+      <p>Six checks cover own documents, other users’ documents and unauthenticated requests.</p>
+      <button class="button secondary" (click)="runChecks()">
+        Run all six checks <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+  @if (results(); as run) {
+  <section class="check-results" aria-live="polite">
+    <div class="results-title">
+      <h2>
+        {{ failures() === 0 ? 'All six checks passed.' : failures() + ' of six checks failed.' }}
+      </h2>
+      <span class="small-muted"
+        >Policy at test time: {{ run.policy ? 'ownership enabled' : 'ownership missing' }}</span
+      >
+    </div>
+    @if (run.policy !== enforce()) {
+    <p class="stale-results">The policy changed. Run the checks again for current results.</p>
+    }
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">
+          Owner-only policy results
+        </caption>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Document</th>
+            <th>Expected</th>
+            <th>Observed</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of run.rows; track row.identity + row.document) {
+          <tr>
+            <td class="capitalize">{{ row.identity }}</td>
+            <td>{{ row.document }}</td>
+            <td>{{ row.expected }}</td>
+            <td>{{ row.actual }}</td>
+            <td [class.check-pass]="row.passed" [class.check-fail]="!row.passed">
+              {{ row.passed ? '✓ Pass' : '× Fail' }}
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small-muted">
+      These are checks of a simplified browser model. Completion records a guided preview activity,
+      not an independent security assessment.
+    </p>
+  </section>
+  }
+  <div class="playground-bottom">
+    <a class="inline-link" routerLink="/learn/access-control">← Return to the explanation</a
+    ><span class="small-muted">Draft scenario · synthetic documents · reset at any time</span>
+  </div>
+</section>
